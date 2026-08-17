@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Hub">
+  <rect width="512" height="512" rx="112" fill="#121214"/>
+  <!-- A hub: one centre node linked to satellites, which is what the app is. -->
+  <g stroke="#60a5fa" stroke-width="20" stroke-linecap="round">
+    <line x1="256" y1="256" x2="256" y2="136"/>
+    <line x1="256" y1="256" x2="256" y2="376"/>
+    <line x1="256" y1="256" x2="140" y2="316"/>
+    <line x1="256" y1="256" x2="372" y2="316"/>
+  </g>
+  <circle cx="256" cy="256" r="46" fill="#60a5fa"/>
+  <g fill="#f4f4f5">
+    <circle cx="256" cy="126" r="34"/>
+    <circle cx="256" cy="386" r="34"/>
+    <circle cx="130" cy="322" r="34"/>
+    <circle cx="382" cy="322" r="34"/>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "name": "hub-navios-powered",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hub Powered by NaviOS — zero-cost iPhone PWA + Supabase control plane + local Windows agent",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "dev:web": "npm run dev --workspace @hub/web",
+    "dev:agent": "npm run dev --workspace @hub/agent"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

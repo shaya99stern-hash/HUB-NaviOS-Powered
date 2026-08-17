@@ -22,6 +22,10 @@ apps/agent/.hub-state/
 apps/agent/logs/
 *.log
 
+# Agent config names local absolute paths and is per-machine.
+# hub.config.example.json is the template that IS tracked.
+apps/agent/hub.config.json
+
 # OS / editor
 .DS_Store
 Thumbs.db

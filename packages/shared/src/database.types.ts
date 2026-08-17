@@ -9,11 +9,23 @@ import type { MirrorState } from './mirror.js';
 
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
+/**
+ * Row shapes below are `type` aliases, not `interface` declarations, and must
+ * stay that way.
+ *
+ * postgrest-js constrains each table to `Row: Record<string, unknown>`. A type
+ * alias for an object literal gets an implicit index signature and satisfies
+ * that; an interface does not, and TypeScript rejects it. The failure is
+ * quiet and confusing: the schema silently stops matching `GenericSchema`, and
+ * every `.insert()` / `.update()` / `.rpc()` call resolves its argument type to
+ * `never` while `.select()` keeps working.
+ */
+
 export type DevicePlatform = 'windows' | 'ios' | 'android' | 'other';
 export type DeviceStatus = 'online' | 'offline' | 'unenrolled';
 export type EventLevel = 'debug' | 'info' | 'warn' | 'error';
 
-export interface DeviceRow {
+export type DeviceRow = {
   id: string;
   owner_id: string;
   name: string;
@@ -27,7 +39,7 @@ export interface DeviceRow {
   created_at: string;
 }
 
-export interface DeviceRootRow {
+export type DeviceRootRow = {
   id: string;
   device_id: string;
   owner_id: string;
@@ -39,7 +51,7 @@ export interface DeviceRootRow {
   created_at: string;
 }
 
-export interface JobRow {
+export type JobRow = {
   id: string;
   device_id: string;
   owner_id: string;
@@ -62,7 +74,7 @@ export interface JobRow {
   log_tail: string | null;
 }
 
-export interface TelemetryRow {
+export type TelemetryRow = {
   id: string;
   device_id: string;
   owner_id: string;
@@ -71,7 +83,7 @@ export interface TelemetryRow {
   created_at: string;
 }
 
-export interface MirrorEntryRow {
+export type MirrorEntryRow = {
   id: string;
   device_id: string;
   owner_id: string;
@@ -87,7 +99,7 @@ export interface MirrorEntryRow {
   updated_at: string;
 }
 
-export interface EventRow {
+export type EventRow = {
   id: string;
   device_id: string | null;
   owner_id: string;
@@ -98,13 +110,20 @@ export interface EventRow {
   created_at: string;
 }
 
+/**
+ * postgrest-js requires a `Relationships` member on every table; without it the
+ * schema fails its generic constraint and every query silently resolves to
+ * `never`. Foreign keys are declared in SQL and not needed for the embedded
+ * selects this app makes, so the list is empty.
+ */
 type Table<Row, Insert = Partial<Row>, Update = Partial<Row>> = {
   Row: Row;
   Insert: Insert;
   Update: Update;
+  Relationships: [];
 };
 
-export interface Database {
+export type Database = {
   public: {
     Tables: {
       devices: Table<DeviceRow>;

@@ -98,7 +98,26 @@ const backupParams = z
      * anyone who can read the destination volume.
      */
     encrypt: z.boolean().default(false),
-    excludeDirs: z.array(z.string().min(1).max(128)).max(64).default([]),
+    /**
+     * Directory names to skip. Constrained rather than free text because these
+     * become robocopy /XD arguments: PowerShell parses an argument token in
+     * argument mode, where a comma builds an array and a leading dash reads as
+     * a parameter name. Excluding those characters here means neither can
+     * happen regardless of how the value is quoted downstream.
+     */
+    excludeDirs: z
+      .array(
+        z
+          .string()
+          .min(1)
+          .max(128)
+          .regex(
+            /^[A-Za-z0-9._][A-Za-z0-9._ -]*$/,
+            'exclude entries must be plain directory names without separators, commas, or a leading dash',
+          ),
+      )
+      .max(64)
+      .default([]),
   })
   .strict();
 

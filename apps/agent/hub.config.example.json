@@ -1,0 +1,32 @@
+{
+  "deviceName": "workstation",
+  "telemetryIntervalSeconds": 60,
+  "jobPollSeconds": 30,
+  "mirrorDebounceMs": 2000,
+  "allowElevatedJobs": true,
+  "maxConcurrentJobs": 1,
+
+  "roots": [
+    {
+      "id": "documents",
+      "path": "C:\\Users\\YOUR_USER\\Documents",
+      "label": "Documents",
+      "mirror": true,
+      "readOnly": false
+    },
+    {
+      "id": "photos",
+      "path": "C:\\Users\\YOUR_USER\\Pictures",
+      "label": "Pictures",
+      "mirror": false,
+      "readOnly": true
+    },
+    {
+      "id": "backup",
+      "path": "D:\\Backups\\Hub",
+      "label": "Backup drive",
+      "mirror": false,
+      "readOnly": false
+    }
+  ]
+}

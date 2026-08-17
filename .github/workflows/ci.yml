@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A new push makes an in-flight run for the same branch irrelevant.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # Covers path-escape handling, catalog validation, and mirror conflict
+      # resolution — the parts where a bug is a security bug.
+      - name: Test
+        run: npm test
+
+      # The catalog is a security boundary, so a job reference that disagrees
+      # with it is worse than none. Regenerating and diffing catches the case
+      # where someone adds a job and forgets to update the docs.
+      - name: Check generated job docs are current
+        run: |
+          node scripts/generate-job-docs.mjs
+          if ! git diff --quiet -- docs/JOBS.md; then
+            echo "docs/JOBS.md is out of date. Run: node scripts/generate-job-docs.mjs"
+            git diff -- docs/JOBS.md
+            exit 1
+          fi
+
+  audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # This project ships an agent that executes local processes; a known-
+      # vulnerable transitive dependency matters more here than usual.
+      - name: Audit
+        run: npm audit --audit-level=high
